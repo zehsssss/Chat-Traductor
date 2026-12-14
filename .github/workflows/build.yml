@@ -33,4 +33,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: zehs-chat-traductor
-          path: zehs-chat-traductor v2.levipack
+          path: zehs-chat-traductor.levipack
