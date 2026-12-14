@@ -10,6 +10,8 @@ jobs:
           if [ ! -f CMakeLists.txt ]; then
             unzip -o zehs-chat-traductor-proyecto*.zip -x '.github/*'
           fi
+      - name: Arreglo
+        run: sed -i 's/instance()/chatMod()/g' src/main.cpp
       - name: Compilar (arm64-v8a)
         run: |
           cmake -B build -S . -G Ninja \
