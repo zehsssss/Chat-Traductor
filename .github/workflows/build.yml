@@ -5,6 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Descomprimir proyecto
+        run: |
+          if [ ! -f CMakeLists.txt ]; then
+            unzip -o zehs-chat-traductor-proyecto*.zip -x '.github/*'
+          fi
       - name: Compilar (arm64-v8a)
         run: |
           cmake -B build -S . -G Ninja \
